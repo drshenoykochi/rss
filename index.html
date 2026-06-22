@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADIMAGE 2026 | Annual Conference of IRIA Kerala Chapter</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ========================================== -->
+    <!-- PWA WEB APP CODE STARTS HERE               -->
+    <!-- ========================================== -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0a192f"> <!-- Updated to match your navy-dark brand color -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Radimage">
+    <link rel="apple-touch-icon" href="/icon-192x192.png">
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('ServiceWorker registration successful');
+            })
+            .catch(err => {
+              console.log('ServiceWorker registration failed: ', err);
+            });
+        });
+      }
+    </script>
+    <!-- ========================================== -->
+    <!-- PWA WEB APP CODE ENDS HERE                 -->
+    <!-- ========================================== -->
+
+    <style>
+        /* --- Premium Color Palette --- */
+        :root {
+            --navy-dark: #0a192f;
+            --navy-light: #112a46;
+            --gold-light: #fdf8e7; 
+            --gold-gradient: linear-gradient(135deg, #fdf8e7 0%, #ebdca0 100%);
+            --gold-primary: #d4af37; 
+            --gold-dark: #aa8a2a;
+            --text-dark: #2c3e50;
+            --white: #ffffff;
+            --light-gray: #f4f6f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fafafa;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+
+        /* --- Compact Navigation Menu --- */
+        .navbar { 
+            background-color: var(--navy-dark); 
+            padding: 8px 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); 
+            border-bottom: 2px solid var(--gold-primary); 
+        }
+
+        .nav-container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 5px; 
+            padding: 0 10px; 
+        }
+
+        .navbar a { 
+            color: var(--gold-light); 
+            text-decoration: none; 
+            font-size: 11px; 
+            font-weight: 500; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            padding: 4px 6px; 
+            border-radius: 3px; 
+            transition: all 0.2s ease; 
+        }
+
+        .navbar a:hover, .navbar a.active { 
+            color: var(--navy-dark); 
+            background-color: var(--gold-primary); 
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-color: var(--navy-dark);
+            background-image: radial-gradient(circle at 80% 20%, rgba(17, 42, 70, 0.6) 0%, rgba(10, 25, 47, 1) 100%);
+            color: var(--white);
+            padding: 80px 20px 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(10, 25, 47, 0) 60%, rgba(10, 25, 47, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h3 {
+            color: var(--gold-primary);
+            font-size: 16px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--gold-light);
+            font-weight: 800;
+        }
+
+        .hero-details {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .hero-details span {
+            color: var(--gold-primary);
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: var(--navy-dark);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+            color: #000;
+        }
+
+        /* --- Welcome Section --- */
+        .welcome-section {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .welcome-section h2 {
+            color: var(--navy-dark);
+            font-size: 26px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .welcome-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold-primary);
+        }
+
+        .welcome-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-top: 20px;
+            font-weight: 400;
+        }
+
+        /* --- Contact Us Section --- */
+        .contact-section {
+            background-color: var(--light-gray); 
+            padding: 50px 20px; 
+            text-align: center; 
+            border-top: 1px solid #ddd;
+        }
+        
+        .contact-section h2 {
+            font-family: 'Cinzel', serif; 
+            color: var(--navy-dark); 
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            font-size: 15px; 
+            color: #555; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            line-height: 1.8;
+        }
+
+        .contact-name {
+            font-weight: 600; 
+            color: var(--navy-dark); 
+            margin-bottom: 25px; 
+            font-size: 18px;
+        }
+
+        .contact-buttons {
+            display: flex; 
+            justify-content: center; 
+            gap: 15px; 
+            flex-wrap: wrap;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--navy-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid var(--gold-primary);
+        }
+
+        footer p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        /* --- Counter Widget Styling --- */
+        .counter-widget {
+            margin-top: 15px;
+        }
+        .counter-widget a {
+            color: rgba(255,255,255,0.4);
+            font-size: 10px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .counter-widget a:hover {
+            color: var(--gold-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="active">Home</a>
+            <a href="registration.html">Registration</a>
+            <a href="instructions.html">Instructions</a>
+            <a href="pg-guidelines.html">PG Guidelines</a>
+            <a href="program.html">Program</a>
+            <a href="workshop.html">Workshop</a>
+            <a href="accommodation.html">Accommodation</a>
+            <a href="offers.html">Offers</a>
+            <a href="state-office.html">State Office</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h3>Kochi IRIA City Chapter Presents</h3>
+            <h1>RADIMAGE 2026</h1>
+            <p style="font-family: 'Cinzel', serif; color: var(--gold-primary); font-size: 16px; margin-bottom: 20px; letter-spacing: 1.5px; font-weight: 700;">
+                Annual Conference of IRIA Kerala State Chapter
+            </p>
+            <div class="hero-details">
+                <span>📅 Dec 19-20, 2026</span>
+                <span>•</span>
+                <span>📍 IMA House, Kochi, Kerala</span>
+            </div>
+            <a href="registration.html" class="btn-gold">Register Now</a>
+        </div>
+    </header>
+
+    <main class="welcome-section">
+        <h2>Welcome to RADIMAGE 2026</h2>
+        <p class="welcome-text">
+            On behalf of the Kochi IRIA City Chapter, it is our distinct privilege to welcome you to RADIMAGE 2026. This landmark annual conference brings together leading radiologists, academic faculty, and research residents from across the state and country to present, discuss, and evaluate pioneering clinical breakthroughs in medical imaging. Join us for a highly immersive educational journey, hands-on masterclasses, and vibrant collaborative networking in the heart of Kochi.
+        </p>
+    </main>
+
+    <section class="contact-section">
+        <h2>Contact Us</h2>
+        <div class="contact-details">
+            <p class="contact-name">Dr. Ramesh S. Shenoy</p>
+            <div class="contact-buttons">
+                <a href="mailto:drshenoy@gmail.com" class="btn-gold" style="text-decoration: none;">Send an Email</a>
+                <a href="tel:+918891038377" class="btn-gold" style="text-decoration: none;">Call for Assistance</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Kochi IRIA City Chapter. All Rights Reserved.</p>
+        
+        <div class="counter-widget">
+            <a href='https://www.counters-free.net/'>Counters free</a> 
+            <script type='text/javascript' src='https://www.freevisitorcounters.com/auth.php?id=a372a5427370f5aae1b9253c3ed9a39ea77ac0c6'></script>
+            <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1567270/t/9"></script>
+        </div>
+    </footer>
+
+    <script src='https://cdn.jotfor.ms/agent/embedjs/019ed9a34ad57dceb8c0f2c62c7de91acfa8/embed.js'></script>
+
+</body>
+</html>
